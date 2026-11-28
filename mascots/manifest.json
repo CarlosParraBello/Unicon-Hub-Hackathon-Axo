@@ -17,7 +17,45 @@
         "celebrate": "mascots/axolotl/celebrate.svg",
         "encourage": "mascots/axolotl/encourage.svg"
       },
-      "fallback": "mascots/axolotl/idle.svg"
+      "fallback": "mascots/axolotl/idle.svg",
+      "poses": {
+        "saludo": {
+          "label": "Saludo",
+          "src": "mascots/axolotl/poses/saludo.svg"
+        },
+        "curioso": {
+          "label": "Curioso",
+          "src": "mascots/axolotl/poses/curioso.svg"
+        },
+        "analizando": {
+          "label": "Analizando",
+          "src": "mascots/axolotl/poses/analizando.svg"
+        },
+        "animando": {
+          "label": "¡Tú puedes!",
+          "src": "mascots/axolotl/poses/animando.svg"
+        },
+        "leyendo": {
+          "label": "Leyendo",
+          "src": "mascots/axolotl/poses/leyendo.svg"
+        },
+        "idea": {
+          "label": "¡Una idea!",
+          "src": "mascots/axolotl/poses/idea.svg"
+        },
+        "dormido": {
+          "label": "Dormido",
+          "src": "mascots/axolotl/poses/dormido.svg"
+        },
+        "estrella": {
+          "label": "¡Una estrella!",
+          "src": "mascots/axolotl/poses/estrella.svg"
+        },
+        "graduado": {
+          "label": "Graduado",
+          "src": "mascots/axolotl/poses/graduado.svg"
+        }
+      }
     },
     "jaguar": {
       "name": "Jaguar",

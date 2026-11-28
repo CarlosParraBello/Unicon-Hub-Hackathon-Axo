@@ -522,3 +522,57 @@ li[data-axo-status="strong"] .axo-skill-bar i { background: linear-gradient(90de
     animation: none !important;
   }
 }
+
+/* ---------- Escena de Inicio (ui/hero-scene.js) ---------- */
+.mascot-stage[data-axo-scene] > :not(.axo-scene) {
+  display: none !important;
+}
+.axo-scene {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border-radius: 20px;
+  padding: 6px;
+}
+.axo-scene:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 4px;
+}
+.axo-scene img {
+  width: min(100%, 21rem);
+  height: auto;
+  display: block;
+}
+.axo-scene figcaption {
+  position: relative;
+  max-width: 20rem;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #f8fafc;
+  color: #1b1630;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.axo-scene figcaption::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  border: 9px solid transparent;
+  border-bottom-color: #f8fafc;
+}
+.axo-scene figcaption.in {
+  animation: axo-caption-in 0.35s ease-out;
+}
+@keyframes axo-caption-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .axo-scene figcaption.in { animation: none; }
+}

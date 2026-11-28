@@ -58,6 +58,10 @@
 
   <h2>Todos los estados</h2>
   <section class="card grid" id="all"></section>
+
+  <h2>Poses del ajolote</h2>
+  <p>Poses con objetos para momentos concretos de la app: saludo y curiosidad en Inicio, “analizando” y “¡tú puedes!” durante el diagnóstico, estrella al subir de nivel y graduado al terminar el diagnóstico.</p>
+  <section class="card grid" id="poses" style="margin-top:12px"></section>
 </main>
 <script>
   const STATE_ES = { idle: "Tranquilo", thinking: "Pensando", celebrate: "Celebrando", encourage: "Dando ánimos" };
@@ -85,6 +89,15 @@
       f.innerHTML = `<img src="${src(id, state)}" alt="${m.name} ${STATE_ES[state].toLowerCase()}"><figcaption>${STATE_ES[state]} · <code>${state}</code></figcaption>`;
       all.append(f);
     }
+  }
+
+  // Poses del ajolote
+  const POSES = { saludo: "Saludo", curioso: "Curioso", analizando: "Analizando", animando: "¡Tú puedes!", leyendo: "Leyendo", idea: "¡Una idea!", dormido: "Dormido", estrella: "¡Una estrella!", graduado: "Graduado" };
+  const posesEl = document.getElementById("poses");
+  for (const [id, label] of Object.entries(POSES)) {
+    const f = document.createElement("figure");
+    f.innerHTML = `<img src="axolotl/poses/${id}.svg" alt="Ajolote: ${label}"><figcaption>${label} · <code>${id}</code></figcaption>`;
+    posesEl.append(f);
   }
 
   // Demo: así debería reaccionar la mascota dentro de la app.

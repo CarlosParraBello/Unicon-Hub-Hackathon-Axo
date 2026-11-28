@@ -49,3 +49,21 @@ Todos usan `viewBox="0 0 320 224"`, igual que el ajolote original de `Axo.html`,
 ## Procedencia
 
 Todas las ilustraciones son originales, dibujadas con formas SVG para este proyecto. No usan assets de terceros.
+
+## Poses del ajolote (`axolotl/poses/`)
+
+Nueve poses animadas con brazos y objetos, generadas por la segunda parte de `tools/build-mascots.mjs`:
+
+| Pose | Objeto o gesto | Dónde se usa |
+|---|---|---|
+| `saludo` | Saluda con la mano | Inicio, sin diagnóstico |
+| `curioso` | Mano en la barbilla, "?" | Inicio |
+| `leyendo` | Lentes y libro | Inicio |
+| `analizando` | Libro y engrane girando | Inicio, diagnóstico casi terminado |
+| `animando` | Pulgar arriba | Inicio, diagnóstico a medias |
+| `idea` | Foco que brilla | Disponible (pistas) |
+| `dormido` | "zZ" flotando | Disponible (inactividad) |
+| `estrella` | Sostiene una estrella | Aviso de subida de nivel |
+| `graduado` | Birrete con borla | Resultados del diagnóstico |
+
+Las rutas están en `manifest.json`, en `mascots.axolotl.poses`.

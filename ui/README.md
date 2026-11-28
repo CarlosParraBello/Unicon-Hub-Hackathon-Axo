@@ -43,3 +43,15 @@ Cuando llegue el código fuente de React, hay que **volver a aplicar** cada punt
 - **Subida de nivel**: usa la misma fórmula de la app (nivel *n* desde 50·(n−1)·n XP). Muestra confeti y un aviso con la mascota elegida celebrando.
 - **Resultados del diagnóstico**: resumen con fortalezas, por reforzar y cuántos "todavía no lo sé", primera habilidad a reforzar por materia, barras por habilidad y confeti.
 - Con `prefers-reduced-motion` no hay confeti ni movimiento; los colores y textos se mantienen.
+
+## 5. Escena de Inicio (`ui/hero-scene.js`)
+
+En la pantalla "Tu ruta con Axo", la mascota cambia de pose y de mensaje según cuántas preguntas del diagnóstico lleva el alumno (lee `axo.learning.v1`):
+
+| Avance | Mensajes (rotan cada 4.5 s; un clic pasa al siguiente) | Poses del ajolote |
+|---|---|---|
+| 0 | "¡Hola! Soy Axo…", "¿Por dónde empezamos hoy?", "Primero, un diagnóstico corto…" | saludo, curioso, leyendo |
+| 1–11 | "¡Vas muy bien! Llevas N de 17.", "¿Seguimos donde te quedaste?" | animando, curioso |
+| 12–16 | "¡Ya casi terminas! ¡Sigue así!", "Faltan N. Analizando tus respuestas…" | animando, analizando |
+
+Con jaguar o quetzal se usan sus estados (idle, thinking, celebrate). Además, al terminar el diagnóstico aparece el ajolote **graduado** y al subir de nivel, con una **estrella**.

@@ -158,7 +158,7 @@
     const box = document.createElement("div");
     box.className = "axo-levelup";
     box.innerHTML = `
-      <img src="${ASSETS}${m}/celebrate.svg" alt="">
+      <img src="${m === "axolotl" ? `${ASSETS}axolotl/poses/estrella.svg` : `${ASSETS}${m}/celebrate.svg`}" alt="">
       <div><p class="axo-levelup-kicker">¡Subiste de nivel!</p><p class="axo-levelup-title">Nivel ${level}</p>
       <p class="axo-levelup-text">${MASCOT_NAMES[m]} está orgulloso de tu esfuerzo.</p></div>`;
     const ok = document.createElement("button");
@@ -226,7 +226,7 @@
     const card = document.createElement("section");
     card.className = "axo-results-summary";
     card.innerHTML = `
-      <img src="${ASSETS}${m}/celebrate.svg" alt="${MASCOT_NAMES[m]} celebrando">
+      <img src="${m === "axolotl" ? `${ASSETS}axolotl/poses/graduado.svg` : `${ASSETS}${m}/celebrate.svg`}" alt="${MASCOT_NAMES[m]} celebrando">
       <div>
         <p class="axo-results-kicker">¡Terminaste tu diagnóstico!</p>
         <div class="axo-results-chips">
