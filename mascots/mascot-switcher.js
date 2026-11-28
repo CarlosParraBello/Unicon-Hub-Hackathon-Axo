@@ -8,7 +8,8 @@
 // accesorios de la tienda.
 (() => {
   const KEY = "axo.mascot.v1";
-  const BASE = "mascots/";
+  // Ruta absoluta a la carpeta de este script, para que las imágenes carguen en cualquier ruta de la app.
+  const BASE = new URL("./", document.currentScript?.src || location.href + "mascots/").href;
   const MASCOTS = {
     axolotl: "Ajolote",
     jaguar: "Jaguar",

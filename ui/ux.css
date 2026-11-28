@@ -119,3 +119,59 @@ body {
     transform: none;
   }
 }
+
+/* ---------- Animaciones del ajolote original (el SVG que pinta la app) ----------
+   Mismo lenguaje que mascots/*.svg. Se animan piezas del SVG sin cambiarlo, así
+   que los colores y accesorios de la tienda se conservan. */
+svg.mascot {
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: axo-breathe 3.2s ease-in-out infinite;
+}
+svg.mascot > * {
+  transform-box: fill-box;
+}
+svg.mascot > circle {
+  /* ojos */
+  transform-origin: 50% 50%;
+  animation: axo-blink 4.6s infinite;
+}
+svg.mascot > g[data-gill-style] {
+  transform-origin: 50% 60%;
+  animation: axo-gills 3.2s ease-in-out infinite;
+}
+svg.mascot > path:first-of-type {
+  /* cola */
+  transform-origin: 0% 80%;
+  animation: axo-tail 2.6s ease-in-out infinite;
+}
+svg.mascot[aria-label*="feliz"] {
+  animation: axo-hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) 2;
+}
+svg.mascot[aria-label*="confundido"],
+svg.mascot[aria-label*="pista"] {
+  transform-origin: 50% 90%;
+  animation: axo-nod 0.8s ease-in-out 2;
+}
+svg.mascot[aria-label*="concentrado"] {
+  transform-origin: 50% 90%;
+  animation: axo-ponder 2.8s ease-in-out infinite;
+}
+svg.mascot > text {
+  transform-origin: 50% 50%;
+  animation: axo-pop 1.2s ease-in-out 3;
+}
+@keyframes axo-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 0.985); } }
+@keyframes axo-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes axo-gills { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.05) translateY(-1px); } }
+@keyframes axo-tail { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(5deg); } }
+@keyframes axo-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: scale(1.04, 0.95); } 45% { transform: translateY(-16px) scale(0.98, 1.03); } 75% { transform: scale(1.03, 0.97); } }
+@keyframes axo-nod { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(4deg) translateY(2px); } 60% { transform: rotate(-2deg); } }
+@keyframes axo-ponder { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(-4deg); } }
+@keyframes axo-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) {
+  svg.mascot,
+  svg.mascot > * {
+    animation: none !important;
+  }
+}
