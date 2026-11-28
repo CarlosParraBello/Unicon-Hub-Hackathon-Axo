@@ -209,6 +209,10 @@
     .mascot-picker>button,.mascot-picker [role=menu] button{font:inherit;font-weight:700;color:#f8fafc;border:0;border-radius:12px;cursor:pointer}
     .mascot-picker>button{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;background:#18223d;border:1px solid #394667;box-shadow:0 8px 24px rgba(0,0,0,.35)}
     .mascot-picker>button img{width:44px;height:auto}
+    /* Compacto por defecto (solo el ícono) para no tapar contenido; con etiqueta solo en pantallas muy anchas. */
+    .mascot-picker>button{padding:6px;border-radius:999px;width:60px;height:60px;justify-content:center}
+    .mascot-picker>button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    @media (min-width:1500px){.mascot-picker>button{width:auto;height:auto;border-radius:12px;padding:8px 14px 8px 8px}.mascot-picker>button span{position:static;width:auto;height:auto;clip:auto}}
     .mascot-picker [role=menu]{position:absolute;right:0;bottom:calc(100% + 8px);display:grid;gap:6px;padding:8px;background:#0f1629;border:1px solid #394667;border-radius:16px;min-width:190px}
     .mascot-picker [role=menu][hidden]{display:none}
     .mascot-picker [role=menu] button{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;background:#28335c;text-align:left}
@@ -236,6 +240,7 @@
     const toggle = document.createElement("button");
     toggle.type = "button";
     toggle.setAttribute("aria-haspopup", "menu");
+    toggle.title = "Cambiar de compañero";
     toggle.setAttribute("aria-expanded", "false");
     const menu = document.createElement("div");
     menu.setAttribute("role", "menu");

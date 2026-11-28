@@ -1,0 +1,121 @@
+/* Mejoras de UX sobre Axo.html (se carga después del CSS del bundle). */
+
+/* ---------- #5 Barras de avance visibles (diagnóstico y XP) ---------- */
+progress {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #0b1020;
+  box-shadow: inset 0 0 0 1px #394667;
+  overflow: hidden;
+  color: #67e8f9; /* Firefox usa color para la barra si no hay ::-moz-progress-bar */
+}
+progress::-webkit-progress-bar {
+  background: #0b1020;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px #394667;
+}
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  border-radius: 999px;
+  transition: width 0.4s ease-out;
+}
+progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  border-radius: 999px;
+}
+
+/* ---------- #6 Tarjetas de categoría con apariencia clicable ---------- */
+a.module-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+a.module-card .module-symbol {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+a.module-card p {
+  flex: 1;
+}
+a.module-card::after {
+  content: "Practicar →";
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  background: #28335c;
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+a.module-card:hover,
+a.module-card:focus-visible {
+  border-color: #67e8f9;
+  background-color: #141d36;
+  transform: translateY(-2px);
+}
+a.module-card:hover::after,
+a.module-card:focus-visible::after {
+  background: linear-gradient(90deg, #c4b5fd, #67e8f9);
+  color: #0b1020;
+}
+a.module-card:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+/* ---------- #3 Acceso de maestro fuera del menú del alumno ---------- */
+.header-content {
+  flex-wrap: wrap;
+  row-gap: 0.4rem;
+}
+.header-content .header-wallet {
+  margin-left: auto;
+}
+.teacher-entry {
+  margin-left: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b8c4da;
+  text-decoration: none;
+  border: 1px solid #394667;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  white-space: nowrap;
+}
+.teacher-entry:hover {
+  color: #f8fafc;
+  border-color: #67e8f9;
+}
+.teacher-entry:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+/* ---------- #2 Espacio para el botón flotante, así nunca tapa el final ---------- */
+body {
+  padding-bottom: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.module-card,
+  a.module-card::after,
+  progress::-webkit-progress-value {
+    transition: none;
+  }
+  a.module-card:hover,
+  a.module-card:focus-visible {
+    transform: none;
+  }
+}

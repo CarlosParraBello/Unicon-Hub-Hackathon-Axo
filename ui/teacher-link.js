@@ -1,14 +1,16 @@
-// Agrega "Maestro" al menú principal de Axo.html, que lleva a maestro.html.
-// El menú lo pinta React; si lo vuelve a pintar, el enlace se agrega de nuevo.
+// Acceso "Soy maestro →" en el encabezado de Axo.html, separado del menú del
+// alumno (el menú principal es solo para quien aprende). Lleva a maestro.html.
+// Se agrega como último hijo del encabezado, sin mover nodos de React. Si React
+// vuelve a pintar el encabezado, el acceso se agrega de nuevo.
 (() => {
   function ensure() {
-    const nav = document.querySelector('nav[aria-label="Navegación principal"]');
-    if (!nav || nav.querySelector(".teacher-link")) return;
+    const header = document.querySelector(".header-content");
+    if (!header || header.querySelector(".teacher-entry")) return;
     const a = document.createElement("a");
     a.href = "maestro.html";
-    a.className = "teacher-link";
-    a.textContent = "Maestro";
-    nav.append(a);
+    a.className = "teacher-entry";
+    a.textContent = "Soy maestro →";
+    header.append(a);
   }
   function start() {
     ensure();
