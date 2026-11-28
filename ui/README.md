@@ -12,6 +12,7 @@ Cuando llegue el código fuente de React, hay que **volver a aplicar** cada punt
 ```html
 <script src="mascots/mascot-switcher.js" defer></script>  <!-- selector de mascota y globos con preguntas -->
 <script src="ui/teacher-link.js" defer></script>          <!-- acceso "Soy maestro →" en el encabezado -->
+<script src="ui/feedback.js" defer></script>              <!-- reacción en la respuesta, +XP, subida de nivel, resultados del diagnóstico -->
 <link rel="stylesheet" href="ui/ux.css" />                <!-- estilos y animaciones del ajolote original -->
 ```
 
@@ -34,3 +35,11 @@ Cuando llegue el código fuente de React, hay que **volver a aplicar** cada punt
 - **"Tu progreso"**: el progreso es del alumno, no de la mascota.
 - **"Soy maestro →" fuera del menú**: el menú principal es solo para el alumno.
 - **HashRouter**: funciona igual al abrirlo con doble clic, con `python -m http.server` y en GitHub Pages.
+
+## 4. Retroalimentación animada (`ui/feedback.js`)
+
+- **Respuesta correcta o incorrecta**: el selector de mascotas emite `axo:reaction` cuando la mascota cambia a celebrar o a dar ánimos. `feedback.js` marca el último control que se usó con `data-axo-fb="right"` (verde, ✓ ¡Correcto!, rebote) o `"wrong"` (ámbar, temblor, "Intenta otra vez"). Si React reemplazó el elemento, por ejemplo el campo numérico tras un error, se vuelve a buscar por `id`.
+- **XP**: lee el contador del encabezado. Si sube, muestra "+N XP", hace un pulso en el contador y, si son 10 XP o más, lanza confeti.
+- **Subida de nivel**: usa la misma fórmula de la app (nivel *n* desde 50·(n−1)·n XP). Muestra confeti y un aviso con la mascota elegida celebrando.
+- **Resultados del diagnóstico**: resumen con fortalezas, por reforzar y cuántos "todavía no lo sé", primera habilidad a reforzar por materia, barras por habilidad y confeti.
+- Con `prefers-reduced-motion` no hay confeti ni movimiento; los colores y textos se mantienen.

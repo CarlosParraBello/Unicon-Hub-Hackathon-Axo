@@ -64,6 +64,8 @@
     const prev = lastState.get(host);
     lastState.set(host, state);
     const reacted = prev !== undefined && prev !== state && (state === "encourage" || state === "celebrate");
+    // Aviso para otras capas de UI (ui/feedback.js): acierto o error recién ocurrido.
+    if (reacted) document.dispatchEvent(new CustomEvent("axo:reaction", { detail: { state } }));
 
     if (current === "axolotl") {
       svg.style.removeProperty("display");
