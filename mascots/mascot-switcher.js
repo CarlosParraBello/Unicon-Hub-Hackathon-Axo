@@ -112,7 +112,8 @@
   };
 
   function routePath() {
-    return location.protocol === "file:" ? location.hash.replace(/^#/, "") : location.pathname;
+    // La app usa HashRouter siempre: la sección vive en el #.
+    return location.hash.replace(/^#/, "") || "/";
   }
   function context() {
     const path = routePath();

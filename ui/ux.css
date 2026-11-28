@@ -175,3 +175,96 @@ svg.mascot > text {
     animation: none !important;
   }
 }
+
+/* ---------- Diagnóstico: "Todavía no lo sé" ----------
+   Acción secundaria clara: no compite con las opciones, pero se ve. */
+.route-unsure {
+  margin-top: 0.75rem;
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  color: #e9e3ff;
+  background: transparent;
+  border: 1px dashed #7c6bd6;
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  text-align: left;
+}
+.route-unsure:hover {
+  background: #1d1840;
+  border-style: solid;
+}
+.route-unsure:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+.route-unsure-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: #b8c4da;
+}
+
+/* ---------- Inicio: duración y pasos ---------- */
+.hero-meta {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #67e8f9;
+}
+.route-steps {
+  list-style: none;
+  counter-reset: paso;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.route-steps li {
+  counter-increment: paso;
+  background: #121a33;
+  border: 1px solid #2b3658;
+  border-radius: 14px;
+  padding: 0.7rem 0.8rem;
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: #b8c4da;
+  line-height: 1.4;
+}
+.route-steps strong {
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+.route-steps strong::before {
+  content: counter(paso);
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-right: 0.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c4b5fd, #67e8f9);
+  color: #0b1020;
+  font-size: 0.8rem;
+}
+@media (max-width: 700px) {
+  .route-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Restablecer: acción destructiva, separada y en rojo ---------- */
+.button.progress-reset {
+  margin-top: 1.5rem;
+  background: transparent;
+  color: #fca5a5;
+  border: 1px solid #7f1d1d;
+  font-weight: 600;
+}
+.button.progress-reset:hover {
+  background: #2a0f14;
+  color: #fecaca;
+}
