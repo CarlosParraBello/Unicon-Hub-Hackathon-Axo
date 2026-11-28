@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Vista de maestro de Axo: diagnóstico del grupo, grupos de apoyo y señales de razonamiento." />
+<title>Axo | Vista de maestro</title>
+<style>
+  :root{
+    --ink:#f8fafc;--muted:#b8c4da;--border:#394667;--surface:#0f1629;--raised:#18223d;--mint:#28335c;
+    --cyan:#22d3ee;--violet:#a78bfa;--gold:#fbbf24;
+    --b0:#f87171;--b1:#fbbf24;--b2:#67e8f9;--b3:#4ade80;--none:#2a3452;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#090d1a;color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+  a{color:var(--cyan)}
+  .shell{max-width:1200px;margin:0 auto;padding:0 16px}
+  header.top{border-bottom:1px solid var(--border);background:#0d1325}
+  header.top .shell{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
+  .brand{font-weight:800;font-size:1.6rem;color:var(--ink);text-decoration:none}
+  .brand span{color:var(--cyan)}
+  .back{font-weight:700;color:var(--ink);background:var(--mint);border-radius:12px;padding:8px 14px;text-decoration:none}
+  main{padding-block:24px 64px}
+  h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.1em 0 .2em}
+  h2{font-size:1.35rem;margin:0 0 .6em}
+  p{margin:.2em 0;color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:#3b2a10;color:#fde68a;border:1px solid #7c5a17;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:600}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:20px;margin-top:20px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .kpi{background:var(--raised);border-radius:16px;padding:14px 16px}
+  .kpi .label{color:var(--muted);font-size:.9rem}
+  .kpi .value{font-size:2rem;font-weight:800;line-height:1.2}
+  .kpi .sub{font-size:.85rem;color:var(--muted)}
+  .meter{height:8px;background:#0b1020;border-radius:99px;overflow:hidden;margin-top:8px}
+  .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:99px;transform-origin:left;animation:grow .9s ease-out both}
+  @keyframes grow{from{transform:scaleX(0)}}
+  .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .group{background:var(--raised);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .group h3{margin:0;font-size:1.05rem}
+  .group .count{font-size:1.6rem;font-weight:800;color:var(--b0)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:.8rem;background:#0b1020;border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--ink)}
+  button,select,input{font:inherit}
+  .btn{font-weight:700;color:var(--ink);background:var(--mint);border:0;border-radius:12px;padding:9px 14px;cursor:pointer;align-self:flex-start}
+  .btn.primary{background:linear-gradient(90deg,#c4b5fd,#67e8f9);color:#0b1020}
+  .btn[aria-pressed=true]{background:#14532d;color:#bbf7d0}
+  .btn:focus-visible,.tab:focus-visible,select:focus-visible,input:focus-visible,.name-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  .signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .signal{background:var(--raised);border-radius:16px;padding:16px}
+  .signal h3{margin:0 0 4px;font-size:1rem}
+  .signal ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+  .signal li{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}
+  .signal li span:last-child{color:var(--muted);white-space:nowrap}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .tabs{display:flex;gap:6px;background:var(--raised);padding:4px;border-radius:14px}
+  .tab{font-weight:700;color:var(--ink);background:transparent;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+  .tab[aria-selected=true]{background:var(--mint)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  select,input[type=search]{background:var(--raised);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--muted);margin:8px 0 12px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+  .table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+  table{border-collapse:collapse;width:100%;min-width:860px;font-size:.88rem}
+  th,td{padding:6px 8px;text-align:center;border-bottom:1px solid #1e2742}
+  thead th{position:sticky;top:0;background:#111a31;font-weight:700;font-size:.78rem;color:var(--muted);vertical-align:bottom}
+  thead th.tier{font-size:.75rem;color:var(--violet);text-transform:uppercase;letter-spacing:.04em}
+  th.student,td.student{text-align:left;position:sticky;left:0;background:#0f1629;z-index:1;min-width:170px}
+  thead th.student{z-index:2}
+  td.cell{font-weight:700;color:#0b1020;min-width:58px}
+  td.cell.none{background:var(--none);color:var(--muted);font-weight:500}
+  td.avg{font-weight:700}
+  .name-btn{background:none;border:0;color:var(--ink);font-weight:600;cursor:pointer;padding:0;text-align:left}
+  .name-btn:hover{color:var(--cyan);text-decoration:underline}
+  .flag{font-size:.75rem;color:var(--gold);margin-left:4px}
+  dialog{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:24px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
+  dialog::backdrop{background:rgba(3,6,15,.7)}
+  .dlg{padding:20px}
+  .dlg header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .dlg h2{margin:0}
+  .bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:12px}
+  .bar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:.88rem;margin:6px 0}
+  .bar .track{grid-column:1/-1;height:8px;background:#0b1020;border-radius:99px;overflow:hidden;margin-top:-4px}
+  .bar .track i{display:block;height:100%;border-radius:99px;transform-origin:left;animation:grow .7s ease-out both}
+  .bar b{text-align:right}
+  .next{background:var(--raised);border-radius:16px;padding:14px;margin-top:14px}
+  .next ul{margin:6px 0 0;padding-left:20px;color:var(--ink)}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#f8fafc;color:#1b1630;font-weight:600;border-radius:14px;padding:10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:10}
+  .toast[hidden]{display:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  footer{margin-top:28px;font-size:.85rem;color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell">
+    <a class="brand" href="Axo.html">Axo<span>.</span></a>
+    <a class="back" href="Axo.html">Volver a la app del alumno</a>
+  </div>
+</header>
+
+<main class="shell">
+  <span class="badge">Datos de ejemplo · 45 alumnos ficticios</span>
+  <h1>Vista de maestro</h1>
+  <p>Grupo 3° B · Diagnóstico de matemáticas y lectura. Encuentra quién necesita apoyo y en qué, sin revisar 45 cuadernos.</p>
+
+  <section class="card" aria-labelledby="kpi-title">
+    <h2 id="kpi-title">Resumen del grupo</h2>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="card" aria-labelledby="groups-title">
+    <h2 id="groups-title">Grupos de apoyo sugeridos para hoy</h2>
+    <p>Cada alumno aparece en el grupo de su <strong>primera</strong> habilidad con dominio menor a 40%: es su punto de partida. Trabaja con un grupo mientras el resto practica en Axo.</p>
+    <div class="groups" id="groups" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card" aria-labelledby="signals-title">
+    <h2 id="signals-title">Señales de razonamiento</h2>
+    <p>Acertar no siempre significa entender. Estas señales ayudan a ver <em>cómo</em> responde cada alumno, no solo si acierta.</p>
+    <div class="signals" id="signals" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card" aria-labelledby="map-title">
+    <div class="toolbar">
+      <h2 id="map-title" style="margin:0">Mapa de habilidades</h2>
+      <div class="tabs" role="tablist" aria-label="Materia">
+        <button class="tab" role="tab" id="tab-math" aria-selected="true" aria-controls="map" data-area="math">Matemáticas</button>
+        <button class="tab" role="tab" id="tab-reading" aria-selected="false" aria-controls="map" data-area="reading">Lectura</button>
+      </div>
+      <div class="filters">
+        <label class="sr" for="search">Buscar alumno</label>
+        <input type="search" id="search" placeholder="Buscar alumno…" />
+        <label class="sr" for="sort">Ordenar</label>
+        <select id="sort">
+          <option value="need">Mayor necesidad primero</option>
+          <option value="name">Por nombre</option>
+        </select>
+      </div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--b0)"></i>Necesita apoyo (0–39)</span>
+      <span><i style="background:var(--b1)"></i>En proceso (40–69)</span>
+      <span><i style="background:var(--b2)"></i>Logrado (70–89)</span>
+      <span><i style="background:var(--b3)"></i>Dominado (90–100)</span>
+      <span><i style="background:var(--none)"></i>Sin diagnóstico</span>
+    </div>
+    <div class="table-wrap" id="map" role="tabpanel" aria-labelledby="tab-math"></div>
+    <p style="margin-top:8px">Haz clic en el nombre de un alumno para ver su detalle y la siguiente actividad recomendada.</p>
+  </section>
+
+  <footer>
+    Todos los nombres y resultados de esta página son inventados para la demostración; no corresponden a estudiantes reales.
+    Los porcentajes son el dominio estimado por habilidad a partir del diagnóstico y la práctica en Axo.
+  </footer>
+</main>
+
+<dialog id="detail" aria-labelledby="detail-name"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  // ---------- Habilidades reales de Axo.html ----------
+  const SKILLS = {
+    math: [
+      { id: "suma", title: "Sumar cantidades", tier: 1 },
+      { id: "resta", title: "Restar y encontrar diferencias", tier: 1 },
+      { id: "comparacion", title: "Comparar cantidades", tier: 1 },
+      { id: "multiplicacion", title: "Formar grupos iguales", tier: 2 },
+      { id: "division", title: "Repartir en partes iguales", tier: 2 },
+      { id: "fracciones", title: "Fracciones de un todo", tier: 2 },
+      { id: "decimales", title: "Comparar decimales", tier: 3 },
+      { id: "cambio", title: "Calcular lo que queda", tier: 3 },
+      { id: "varios-pasos", title: "Problemas de varios pasos", tier: 3 },
+    ],
+    reading: [
+      { id: "lectura-1a", title: "Las semillas de Lupita", tier: 1 },
+      { id: "lectura-1b", title: "El elote del tianguis", tier: 1 },
+      { id: "lectura-1j", title: "La lluvia en la milpa", tier: 1 },
+      { id: "lectura-2a", title: "Mateo y las tortillas", tier: 2 },
+      { id: "lectura-2b", title: "Paseo en trajinera", tier: 2 },
+      { id: "lectura-2j", title: "El refugio de don Pepe", tier: 2 },
+      { id: "lectura-3a", title: "Las alegrías de doña Chela", tier: 3 },
+      { id: "lectura-3b", title: "La ofrenda de Sofía", tier: 3 },
+      { id: "lectura-3j", title: "Frida y la Casa Azul", tier: 3 },
+    ],
+  };
+  const AREA_ES = { math: "Matemáticas", reading: "Lectura" };
+  const TIER_ES = { 1: "Nivel 1", 2: "Nivel 2", 3: "Nivel 3" };
+  const MIN_LEVEL = 60; // promedio de dominio para considerar "nivel mínimo"
+
+  // ---------- Datos sintéticos, siempre los mismos (semilla fija) ----------
+  function mulberry32(a) {
+    return () => {
+      a |= 0; a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rnd = mulberry32(20261128);
+  const normal = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
+  const sigmoid = (x) => 1 / (1 + Math.exp(-x));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  const FIRST = ["Ana", "Luis", "Sofía", "Diego", "Valeria", "Mateo", "Camila", "Santiago", "Ximena", "Emiliano", "Regina", "Leonardo", "Fernanda", "Iker", "Renata", "Sebastián", "Natalia", "Ángel", "Daniela", "Gael", "Mariana", "Pablo", "Itzel", "Bruno", "Paola", "Héctor", "Andrea", "Joaquín", "Lucía", "Tadeo", "Abril", "Omar", "Citlali", "Rodrigo", "Jimena", "Axel", "Elena", "Iván", "Montserrat", "Uriel", "Karla", "Óscar", "Frida", "Tomás", "Yaretzi"];
+  const LAST = ["A.", "B.", "C.", "D.", "E.", "F.", "G.", "H.", "J.", "L.", "M.", "N.", "O.", "P.", "R.", "S.", "T.", "V.", "Z."];
+  const DIFF = { math: { 1: -0.3, 2: 0.5, 3: 1.2 }, reading: { 1: -1.05, 2: -0.2, 3: 0.55 } };
+
+  const students = FIRST.map((first, i) => {
+    const am = normal();
+    const ar = 0.55 * am + 0.85 * normal();
+    const diagnosed = ![6, 19, 31, 40].includes(i);
+    const mastery = {};
+    for (const area of ["math", "reading"]) {
+      const ab = area === "math" ? am : ar;
+      for (const s of SKILLS[area]) {
+        mastery[s.id] = diagnosed ? Math.round(8 + 90 * sigmoid(1.7 * (ab - DIFF[area][s.tier]) + 0.55 * normal())) : null;
+      }
+    }
+    const fast = clamp(0.06 + 0.06 * rnd() + (rnd() < 0.13 ? 0.3 + 0.2 * rnd() : 0) - 0.03 * am, 0.02, 0.7);
+    const hints = clamp(0.4 + 0.9 * rnd() + (rnd() < 0.2 ? 1.2 : 0), 0, 3);
+    return {
+      id: i,
+      name: `${first} ${LAST[(i * 7) % LAST.length]}`,
+      diagnosed,
+      mastery,
+      fastRate: fast,
+      hintsAvg: hints,
+      afterHint: clamp(0.35 + 0.15 * am + 0.35 * rnd(), 0.05, 0.98),
+      lastDays: Math.floor(rnd() < 0.12 ? 7 + rnd() * 8 : rnd() * 5),
+    };
+  });
+
+  const avg = (st, area) => {
+    if (!st.diagnosed) return null;
+    const v = SKILLS[area].map((s) => st.mastery[s.id]);
+    return Math.round(v.reduce((a, b) => a + b, 0) / v.length);
+  };
+  const band = (v) => (v == null ? "none" : v < 40 ? 0 : v < 70 ? 1 : v < 90 ? 2 : 3);
+  const BAND_ES = ["Necesita apoyo", "En proceso", "Logrado", "Dominado"];
+  const color = (v) => (v == null ? "var(--none)" : `var(--b${band(v)})`);
+  const diagnosed = students.filter((s) => s.diagnosed);
+
+  function nextSkill(st, area) {
+    return SKILLS[area].find((s) => st.mastery[s.id] < 70) || null;
+  }
+
+  // ---------- Resumen ----------
+  const minMath = diagnosed.filter((s) => avg(s, "math") >= MIN_LEVEL).length;
+  const minRead = diagnosed.filter((s) => avg(s, "reading") >= MIN_LEVEL).length;
+  const needToday = diagnosed.filter((s) => avg(s, "math") < 40 || avg(s, "reading") < 40).length;
+  const pct = (n, d) => Math.round((100 * n) / d);
+  const kpi = (label, value, sub, p) =>
+    `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div>${p != null ? `<div class="meter" role="img" aria-label="${p}%"><i style="width:${p}%"></i></div>` : ""}</div>`;
+  document.getElementById("kpis").innerHTML =
+    kpi("Diagnóstico completado", `${diagnosed.length}/${students.length}`, `${students.length - diagnosed.length} alumnos pendientes`, pct(diagnosed.length, students.length)) +
+    kpi("Nivel mínimo en matemáticas", `${pct(minMath, diagnosed.length)}%`, `${minMath} de ${diagnosed.length} alumnos`, pct(minMath, diagnosed.length)) +
+    kpi("Nivel mínimo en lectura", `${pct(minRead, diagnosed.length)}%`, `${minRead} de ${diagnosed.length} alumnos`, pct(minRead, diagnosed.length)) +
+    kpi("Necesitan atención hoy", needToday, "Promedio menor a 40% en alguna materia", null);
+
+  // ---------- Grupos de apoyo ----------
+  const toast = document.getElementById("toast");
+  let toastTimer;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (toast.hidden = true), 3500);
+  }
+
+  const allSkills = [...SKILLS.math.map((s) => ({ ...s, area: "math" })), ...SKILLS.reading.map((s) => ({ ...s, area: "reading" }))];
+  // Cada alumno entra al grupo de su PRIMERA habilidad débil en cada materia:
+  // es el punto de partida que desbloquea lo demás.
+  const firstGap = (st, a) => SKILLS[a].find((s) => st.mastery[s.id] < 40);
+  const needs = allSkills
+    .map((s) => ({ ...s, who: diagnosed.filter((st) => firstGap(st, s.area)?.id === s.id) }))
+    .sort((a, b) => b.who.length - a.who.length || a.tier - b.tier)
+    .slice(0, 3);
+  const groupsEl = document.getElementById("groups");
+  for (const g of needs) {
+    const el = document.createElement("article");
+    el.className = "group";
+    const shown = g.who.slice(0, 8).map((s) => `<span class="chip">${s.name}</span>`).join("");
+    const more = g.who.length > 8 ? `<span class="chip">+${g.who.length - 8} más</span>` : "";
+    el.innerHTML = `
+      <p>${AREA_ES[g.area]} · ${TIER_ES[g.tier]}</p>
+      <h3>${g.title}</h3>
+      <div><span class="count">${g.who.length}</span> alumnos empiezan aquí</div>
+      <div class="chips">${shown}${more}</div>`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn primary";
+    btn.textContent = "Asignar práctica de refuerzo";
+    btn.setAttribute("aria-pressed", "false");
+    btn.addEventListener("click", () => {
+      const on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(on));
+      btn.className = on ? "btn" : "btn primary";
+      btn.textContent = on ? "Práctica asignada ✓" : "Asignar práctica de refuerzo";
+      say(on ? `Se asignó “${g.title}” a ${g.who.length} alumnos (demostración).` : "Asignación cancelada.");
+    });
+    el.append(btn);
+    groupsEl.append(el);
+  }
+
+  // ---------- Señales de razonamiento ----------
+  const list = (rows) => `<ul>${rows.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul>`;
+  const guessers = [...diagnosed].filter((s) => s.fastRate > 0.3).sort((a, b) => b.fastRate - a.fastRate);
+  const effort = [...diagnosed].filter((s) => s.hintsAvg > 1.3 && s.afterHint > 0.6).sort((a, b) => b.afterHint - a.afterHint).slice(0, 6);
+  const inactive = students.filter((s) => s.lastDays >= 7).sort((a, b) => b.lastDays - a.lastDays);
+  document.getElementById("signals").innerHTML = `
+    <div class="signal"><h3>⚡ Posible adivinanza</h3><p>Responden en menos de 3 segundos con frecuencia. Pídeles explicar su respuesta.</p>
+      ${list(guessers.map((s) => [s.name, `${Math.round(s.fastRate * 100)}% rápidas`]))}</div>
+    <div class="signal"><h3>🧩 Buen proceso con pistas</h3><p>Usan pistas y después aciertan: están razonando, no copiando.</p>
+      ${list(effort.map((s) => [s.name, `${Math.round(s.afterHint * 100)}% tras pista`]))}</div>
+    <div class="signal"><h3>⏸️ Sin actividad reciente</h3><p>No han practicado en 7 días o más.</p>
+      ${list(inactive.map((s) => [s.name, `hace ${s.lastDays} días`]))}</div>`;
+
+  // ---------- Mapa de habilidades ----------
+  let area = "math";
+  const mapEl = document.getElementById("map");
+  const search = document.getElementById("search");
+  const sort = document.getElementById("sort");
+
+  function renderMap() {
+    const skills = SKILLS[area];
+    const q = search.value.trim().toLowerCase();
+    let rows = students.filter((s) => s.name.toLowerCase().includes(q));
+    rows.sort(sort.value === "name"
+      ? (a, b) => a.name.localeCompare(b.name, "es")
+      : (a, b) => (avg(a, area) ?? 999) - (avg(b, area) ?? 999));
+    const tiers = [1, 2, 3].map((t) => `<th class="tier" colspan="3">${TIER_ES[t]}</th>`).join("");
+    const head = skills.map((s) => `<th scope="col" title="${s.title}">${s.title}</th>`).join("");
+    const body = rows.map((st) => {
+      const a = avg(st, area);
+      const flags = (st.fastRate > 0.3 ? `<span class="flag" title="Responde muy rápido con frecuencia">⚡</span>` : "") +
+        (st.lastDays >= 7 ? `<span class="flag" title="Sin actividad reciente">⏸️</span>` : "");
+      const cells = skills.map((s) => {
+        const v = st.mastery[s.id];
+        return v == null
+          ? `<td class="cell none" title="${s.title}: sin diagnóstico">—</td>`
+          : `<td class="cell" style="background:${color(v)}" title="${s.title}: ${v}% (${BAND_ES[band(v)]})">${v}</td>`;
+      }).join("");
+      return `<tr><th scope="row" class="student"><button class="name-btn" type="button" data-id="${st.id}">${st.name}</button>${flags}</th>${cells}<td class="avg" style="color:${a == null ? "var(--muted)" : color(a)}">${a == null ? "Pendiente" : a + "%"}</td></tr>`;
+    }).join("");
+    mapEl.innerHTML = `<table><caption class="sr">Dominio por habilidad en ${AREA_ES[area]}</caption>
+      <thead><tr><th class="student" rowspan="2" scope="col">Alumno</th>${tiers}<th rowspan="2" scope="col">Promedio</th></tr><tr>${head}</tr></thead>
+      <tbody>${body || `<tr><td colspan="${skills.length + 2}">Sin resultados.</td></tr>`}</tbody></table>`;
+  }
+
+  document.querySelectorAll(".tab").forEach((t) =>
+    t.addEventListener("click", () => {
+      area = t.dataset.area;
+      document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", String(x === t)));
+      mapEl.setAttribute("aria-labelledby", t.id);
+      renderMap();
+    })
+  );
+  search.addEventListener("input", renderMap);
+  sort.addEventListener("change", renderMap);
+  mapEl.addEventListener("click", (e) => {
+    const b = e.target.closest(".name-btn");
+    if (b) openDetail(students[Number(b.dataset.id)], b);
+  });
+  renderMap();
+
+  // ---------- Detalle del alumno ----------
+  const dlg = document.getElementById("detail");
+  let opener = null;
+  function bars(st, a) {
+    return SKILLS[a].map((s) => {
+      const v = st.mastery[s.id];
+      return `<div class="bar"><span>${s.title}</span><b>${v}%</b><div class="track"><i style="width:${v}%;background:${color(v)}"></i></div></div>`;
+    }).join("");
+  }
+  function openDetail(st, from) {
+    opener = from;
+    let content;
+    if (!st.diagnosed) {
+      content = `<p>Este alumno todavía no hace el diagnóstico.</p>
+        <div class="next"><strong>Siguiente paso</strong><ul><li>Pídele que haga el diagnóstico de 17 preguntas en Axo (unos 15 minutos).</li></ul></div>`;
+    } else {
+      const nm = nextSkill(st, "math");
+      const nr = nextSkill(st, "reading");
+      const steps = [];
+      steps.push(nm ? `Matemáticas: practicar <strong>${nm.title}</strong> (${st.mastery[nm.id]}%).` : "Matemáticas: domina todo el árbol; propón retos de varios pasos.");
+      steps.push(nr ? `Lectura: leer <strong>${nr.title}</strong> (${st.mastery[nr.id]}%).` : "Lectura: domina todo el árbol; propón lecturas libres.");
+      if (st.fastRate > 0.3) steps.push("Responde muy rápido: pídele que explique en voz alta cómo llegó a su respuesta.");
+      if (st.hintsAvg > 1.3 && st.afterHint > 0.6) steps.push("Aprovecha bien las pistas: reconoce su esfuerzo.");
+      if (st.lastDays >= 7) steps.push(`No practica desde hace ${st.lastDays} días: dale un recordatorio.`);
+      content = `
+        <p>Promedio: matemáticas <strong style="color:${color(avg(st, "math"))}">${avg(st, "math")}%</strong> · lectura <strong style="color:${color(avg(st, "reading"))}">${avg(st, "reading")}%</strong>
+        · ${st.hintsAvg.toFixed(1)} pistas por ejercicio · ${Math.round(st.fastRate * 100)}% de respuestas muy rápidas</p>
+        <div class="bars"><div><h3>Matemáticas</h3>${bars(st, "math")}</div><div><h3>Lectura</h3>${bars(st, "reading")}</div></div>
+        <div class="next"><strong>Siguiente actividad recomendada</strong><ul>${steps.map((s) => `<li>${s}</li>`).join("")}</ul></div>`;
+    }
+    dlg.innerHTML = `<div class="dlg"><header><div><p>Detalle del alumno · datos de ejemplo</p><h2 id="detail-name">${st.name}</h2></div>
+      <button class="btn" type="button" id="close">Cerrar</button></header>${content}</div>`;
+    dlg.querySelector("#close").addEventListener("click", () => dlg.close());
+    dlg.showModal();
+  }
+  dlg.addEventListener("close", () => opener?.focus());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
